@@ -368,6 +368,50 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; }
 .footer-links a { color: var(--text); }
 .footer-links a:hover { color: var(--accent-2); }
 
+/* Second project card under Impact */
+.featured + .featured { margin-top: 1.5rem; }
+.featured .project-body .btn { margin-top: 1.25rem; align-self: flex-start; }
+
+/* ---------- Home Network page ---------- */
+.hn-hero {
+  min-height: auto;
+  padding-top: calc(var(--nav-h) + 4.5rem);
+  padding-bottom: 3.2rem;
+  justify-content: flex-end;
+}
+.hn-hero .hero-title { font-size: clamp(2.2rem, 6vw, 4.2rem); }
+.hn-hero .hero-sub { max-width: 640px; margin-bottom: 1.6rem; }
+.hn-intro { padding: 1.75rem 2rem; color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; }
+.hn-intro p { margin: 0; }
+.hn-intro strong { color: var(--text); }
+.hn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.hn-card { padding: 1.6rem 1.5rem; transition: transform .3s, border-color .3s; }
+.hn-card:hover { transform: translateY(-4px); border-color: rgba(124, 92, 255, .5); }
+.hn-icon {
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: rgba(124, 92, 255, .12); border: 1px solid rgba(124, 92, 255, .3);
+  margin-bottom: 1rem; color: var(--accent-2);
+}
+.hn-icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hn-card h3 { font-size: 1.15rem; margin-bottom: .2rem; }
+.hn-card .hn-label { font-size: .78rem; color: var(--accent-2); margin-bottom: .7rem; display: block; }
+.hn-card p { margin: 0; color: var(--muted); font-size: .97rem; }
+.hn-card-wide { grid-column: 1 / -1; }
+.hn-takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.hn-takeaways .glass { padding: 1.6rem 1.5rem; transition: transform .3s, border-color .3s; }
+.hn-takeaways .glass:hover { transform: translateY(-4px); border-color: rgba(0, 224, 255, .45); }
+.hn-takeaways h3 { font-size: 1.12rem; margin: 0 0 .7rem; }
+.hn-takeaways p { margin: 0; color: var(--muted); }
+
+@media (max-width: 960px) {
+  .hn-grid, .hn-takeaways { grid-template-columns: repeat(2, 1fr); }
+  .hn-card-wide { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .hn-grid, .hn-takeaways { grid-template-columns: 1fr; }
+  .hn-intro { padding: 1.4rem 1.35rem; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .skills-grid, .impact-stats, .certs-grid { grid-template-columns: repeat(2, 1fr); }

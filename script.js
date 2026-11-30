@@ -47,13 +47,15 @@
 
   /* ---------- Active section highlight ---------- */
   const links = [...document.querySelectorAll(".nav-link")];
-  const sections = links.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+  const sectionLinks = links.filter((l) => (l.getAttribute("href") || "").startsWith("#"));
+  const sections = sectionLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
   const setActive = () => {
+    if (!sections.length) return;
     const y = window.scrollY + window.innerHeight * 0.35;
     let current = null;
     sections.forEach((s) => { if (s.offsetTop <= y) current = s.id; });
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1].id;
-    links.forEach((l) => {
+    sectionLinks.forEach((l) => {
       const on = l.getAttribute("href") === "#" + current;
       l.classList.toggle("active", on);
       if (on) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current");

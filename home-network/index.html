@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Network | Brandon Duran</title>
+  <meta name="description" content="Brandon Duran's home network: a monitored smart home built around security cameras, with Ubiquiti networking, Proxmox, and Home Assistant." />
+  <meta name="author" content="Brandon Duran" />
+  <meta name="theme-color" content="#07070d" />
+  <link rel="canonical" href="https://brandonduran.dev/home-network/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://brandonduran.dev/home-network/" />
+  <meta property="og:title" content="Home Network | Brandon Duran" />
+  <meta property="og:description" content="Building a monitored smart home, with security cameras as the main motivation." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Home Network | Brandon Duran" />
+  <meta name="twitter:description" content="Building a monitored smart home, with security cameras as the main motivation." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2300e0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='28' fill='white'%3EBD%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="/" class="logo" aria-label="Brandon Duran, back to home"><span class="logo-mark">BD</span><span class="logo-text">brandonduran<span class="accent">.dev</span></span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary">
+        <ul>
+          <li><a href="/#about" class="nav-link">About</a></li>
+          <li><a href="/#skills" class="nav-link">Skills</a></li>
+          <li><a href="/#impact" class="nav-link">Impact</a></li>
+          <li><a href="/home-network/" class="nav-link active" aria-current="page">Home Network</a></li>
+          <li><a href="/#experience" class="nav-link">Experience</a></li>
+          <li><a href="/#certifications" class="nav-link">Certifications</a></li>
+          <li><a href="https://github.com/Brandon-Duran" class="nav-icon" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><span class="nav-icon-label">GitHub</span></a></li>
+          <li><a href="/#contact" class="nav-link nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="hero" class="hero hn-hero container" aria-labelledby="hero-title">
+      <p class="eyebrow reveal">
+        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9z"/></svg>
+        Personal project
+      </p>
+      <h1 id="hero-title" class="hero-title reveal">
+        <span class="gradient-text">Home Network</span>
+      </h1>
+      <p class="hero-sub reveal">
+        Building a monitored smart home, with security cameras as the main motivation.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#system" class="btn btn-primary">See the system</a>
+        <a href="/" class="btn btn-ghost">Back to portfolio</a>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="why-title">
+      <h2 id="why-title" class="section-title reveal"><span class="num">01.</span> The goal</h2>
+      <div class="glass hn-intro reveal">
+        <p>I set this up to <strong>monitor the home with security cameras</strong>. Around that, I designed and run a small network on Ubiquiti gear end to end, administer a Proxmox hypervisor and provision VMs, and brought security cameras, home automation, and core networking together into one working system.</p>
+      </div>
+    </section>
+
+    <section id="system" class="section container" aria-labelledby="system-title">
+      <h2 id="system-title" class="section-title reveal"><span class="num">02.</span> The system</h2>
+      <div class="hn-grid">
+        <article class="glass hn-card reveal">
+          <div class="hn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 8V6M12 8V5M17 8V6M7 18v2M12 18v3M17 18v2"/></svg>
+          </div>
+          <h3>Routing</h3>
+          <span class="hn-label mono">Ubiquiti Dream Machine</span>
+          <p>The Ubiquiti Dream Machine is the router.</p>
+        </article>
+
+        <article class="glass hn-card reveal">
+          <div class="hn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M19 10h.01M7 14h.01M11 14h.01M15 14h.01M19 14h.01"/></svg>
+          </div>
+          <h3>Switching</h3>
+          <span class="hn-label mono">Ubiquiti PoE switch</span>
+          <p>A Ubiquiti PoE switch provides wired connectivity and Power over Ethernet.</p>
+        </article>
+
+        <article class="glass hn-card reveal">
+          <div class="hn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+          </div>
+          <h3>Compute</h3>
+          <span class="hn-label mono">Proxmox</span>
+          <p>A server runs Proxmox as the hypervisor.</p>
+        </article>
+
+        <article class="glass hn-card reveal">
+          <div class="hn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/></svg>
+          </div>
+          <h3>Storage</h3>
+          <span class="hn-label mono">Ugreen NAS</span>
+          <p>A Ugreen NAS is used purely as network-attached storage.</p>
+        </article>
+
+        <article class="glass hn-card reveal">
+          <div class="hn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 9h4l2-3h6l2 3h4v10H3z"/></svg>
+          </div>
+          <h3>Security</h3>
+          <span class="hn-label mono">Ubiquiti cameras</span>
+          <p>Ubiquiti cameras are on the network, used to monitor the home.</p>
+        </article>
+
+        <article class="glass hn-card reveal">
+          <div class="hn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><rect x="10" y="13" width="4" height="6"/></svg>
+          </div>
+          <h3>Automation</h3>
+          <span class="hn-label mono">Home Assistant</span>
+          <p>Home Assistant runs in a VM on Proxmox.</p>
+        </article>
+
+        <article class="glass hn-card hn-card-wide reveal">
+          <div class="hn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M8 11a4 4 0 1 1 8 0c0 2-1.5 3-2 4H10c-.5-1-2-2-2-4z"/></svg>
+          </div>
+          <h3>Lighting</h3>
+          <span class="hn-label mono">Philips Hue and WLED</span>
+          <p>A Philips Hue hub handles smart lights. There are also three WLED controllers: two on the front of the house running Christmas and other seasonal light displays, and one in the bedroom used as a regular light.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="takeaways-title">
+      <h2 id="takeaways-title" class="section-title reveal"><span class="num">03.</span> What I got out of it</h2>
+      <div class="hn-takeaways">
+        <article class="glass reveal">
+          <h3>Ubiquiti networking</h3>
+          <p>Designing and running a small network on Ubiquiti gear end to end.</p>
+        </article>
+        <article class="glass reveal">
+          <h3>Proxmox administration</h3>
+          <p>Administering a Proxmox hypervisor and provisioning VMs.</p>
+        </article>
+        <article class="glass reveal">
+          <h3>One working system</h3>
+          <p>Bringing security cameras, home automation, and core networking together into one working system.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section container contact" aria-labelledby="contact-title">
+      <div class="glass contact-card reveal">
+        <h2 id="contact-title" class="section-title center">Let's connect</h2>
+        <p>Want to talk about the network, an infrastructure project, or a role? I'm always happy to talk.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary btn-lg" href="mailto:Brandond268@gmail.com">Brandond268@gmail.com</a>
+          <a class="btn btn-ghost btn-lg" href="/">Back to portfolio</a>
+        </div>
+        <ul class="socials" aria-label="Social links">
+          <li><a href="https://www.linkedin.com/in/brandonduran268/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+          <li><a href="mailto:Brandond268@gmail.com" aria-label="Send an email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7v10h16V7l-8 5.2zM5.3 7l6.7 4.3L18.7 7H5.3z"/></svg></a></li>
+          <li><a href="https://github.com/Brandon-Duran" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year">2026</span> Brandon Duran · Jacksonville, FL</p>
+    <p class="footer-links"><a href="https://github.com/Brandon-Duran" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/brandonduran268/" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:Brandond268@gmail.com">Email</a></p>
+  </footer>
+</body>
+</html>
