@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wi-Fi HaLow Long-Range Link | Brandon Duran</title>
+  <meta name="description" content="Brandon Duran's custom Wi-Fi HaLow build: two nodes on the Morse Micro MM8108 with Raspberry Pi 4 and Raspberry Pi 5 boards, running OpenMANET, bridging a battery-powered mobile node into the home network through a Ubiquiti Dream Machine." />
+  <meta name="author" content="Brandon Duran" />
+  <meta name="theme-color" content="#07070d" />
+  <link rel="canonical" href="https://brandonduran.dev/halow/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://brandonduran.dev/halow/" />
+  <meta property="og:title" content="Wi-Fi HaLow Long-Range Link | Brandon Duran" />
+  <meta property="og:description" content="A custom-built two-node Wi-Fi HaLow link on the Morse Micro MM8108 with Raspberry Pi 4 and Raspberry Pi 5 boards, running OpenMANET." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Wi-Fi HaLow Long-Range Link | Brandon Duran" />
+  <meta name="twitter:description" content="A custom-built two-node Wi-Fi HaLow link on the Morse Micro MM8108 with Raspberry Pi 4 and Raspberry Pi 5 boards, running OpenMANET." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2300e0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='28' fill='white'%3EBD%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="/" class="logo" aria-label="Brandon Duran, back to home"><span class="logo-mark">BD</span><span class="logo-text">brandonduran<span class="accent">.dev</span></span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary">
+        <ul>
+          <li><a href="/#about" class="nav-link">About</a></li>
+          <li><a href="/#skills" class="nav-link">Skills</a></li>
+          <li><a href="/#impact" class="nav-link">Impact</a></li>
+          <li><a href="/home-network/" class="nav-link">Home Network</a></li>
+          <li><a href="/#experience" class="nav-link">Experience</a></li>
+          <li><a href="/#certifications" class="nav-link">Certifications</a></li>
+          <li><a href="https://github.com/Brandon-Duran" class="nav-icon" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><span class="nav-icon-label">GitHub</span></a></li>
+          <li><a href="/#contact" class="nav-link nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="hero" class="hero hn-hero container" aria-labelledby="hero-title">
+      <p class="eyebrow reveal">
+        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9z"/></svg>
+        Personal project
+      </p>
+      <h1 id="hero-title" class="hero-title reveal">
+        <span class="gradient-text">Wi-Fi HaLow Long-Range Link</span>
+      </h1>
+      <p class="hero-sub reveal">
+        Two custom-built Wi-Fi HaLow nodes on the Morse Micro MM8108 with Raspberry Pi 4 and Raspberry Pi 5 boards, linking a battery-powered mobile node back to my home network.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#architecture" class="btn btn-primary">See the architecture</a>
+        <a href="/#impact" class="btn btn-ghost">Back to portfolio</a>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="overview-title">
+      <h2 id="overview-title" class="section-title reveal"><span class="num">01.</span> Overview</h2>
+      <div class="glass hn-intro reveal">
+        <p>I built <strong>two custom Wi-Fi HaLow (802.11ah) nodes</strong> using the Morse Micro MM8108, Morse Micro's latest HaLow chip, on Raspberry Pi 4 and Raspberry Pi 5 boards with a hat/adapter board, running OpenMANET firmware. One node is wired to my Ubiquiti Dream Machine and bridges the home network; the second is a mobile node powered by a portable battery bank that links back to the home node over HaLow.</p>
+      </div>
+      <div class="glass hn-intro reveal">
+        <p>Inspired by Data Slayer's YouTube coverage of HaLow, but with sparse documentation available, I worked out the hardware and firmware integration myself.</p>
+      </div>
+    </section>
+
+    <section id="architecture" class="section container" aria-labelledby="arch-title">
+      <h2 id="arch-title" class="section-title reveal"><span class="num">02.</span> Architecture</h2>
+      <div class="glass hn-intro reveal">
+        <p>A two-node setup: a home bridge node and a battery-powered mobile node.</p>
+        <figure class="halow-arch" aria-label="Diagram: Home network – UDM – Home HaLow node ~~~ HaLow ~~~ Mobile HaLow node (battery)">
+          <ol class="halow-flow">
+            <li class="halow-node">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><rect x="10" y="13" width="4" height="6"/></svg>
+              <strong>Home network</strong>
+              <span class="mono">Home LAN</span>
+            </li>
+            <li class="halow-link" aria-hidden="true"><span class="halow-line"></span><span class="mono">wired</span></li>
+            <li class="halow-node">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 13h.01M11 13h.01M15 13h.01M19 13h.01"/></svg>
+              <strong>Ubiquiti Dream Machine</strong>
+              <span class="mono">Home router</span>
+            </li>
+            <li class="halow-link" aria-hidden="true"><span class="halow-line"></span><span class="mono">wired</span></li>
+            <li class="halow-node">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="9" width="14" height="11" rx="2"/><path d="M12 9V4M8 5a5.5 5.5 0 0 1 8 0"/></svg>
+              <strong>Home HaLow node</strong>
+              <span class="mono">MM8108 · OpenMANET · bridge</span>
+            </li>
+            <li class="halow-link halow-wireless"><span class="mono">Wi-Fi HaLow<br>(802.11ah)</span><span class="halow-wave"></span></li>
+            <li class="halow-node">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="9" width="14" height="11" rx="2"/><path d="M12 9V4M8 5a5.5 5.5 0 0 1 8 0"/></svg>
+              <strong>Mobile HaLow node</strong>
+              <span class="mono">MM8108 · OpenMANET · battery bank</span>
+            </li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="stack-title">
+      <h2 id="stack-title" class="section-title reveal"><span class="num">03.</span> Tech stack</h2>
+      <div class="glass hn-intro reveal">
+        <ul class="tags halow-stack"><li>Morse Micro MM8108</li><li>Raspberry Pi 4</li><li>Raspberry Pi 5</li><li>OpenMANET</li><li>Wi-Fi HaLow (802.11ah)</li><li>Ubiquiti Dream Machine</li><li>Battery-powered mobile node</li></ul>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="demo-title">
+      <h2 id="demo-title" class="section-title reveal"><span class="num">04.</span> What it demonstrates</h2>
+      <div class="hn-takeaways">
+        <article class="glass reveal">
+          <h3>Long-range, low-power IoT networking</h3>
+          <p>Working hands-on with Wi-Fi HaLow (802.11ah), the sub-GHz Wi-Fi standard built for long-range, low-power IoT.</p>
+        </article>
+        <article class="glass reveal">
+          <h3>Self-directed hardware hacking</h3>
+          <p>Building custom hardware nodes and piecing together how they fit from sparse documentation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section container contact" aria-labelledby="contact-title">
+      <div class="glass contact-card reveal">
+        <h2 id="contact-title" class="section-title center">Let's connect</h2>
+        <p>Want to talk about the network, an infrastructure project, or a role? I'm always happy to talk.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary btn-lg" href="mailto:Brandond268@gmail.com">Brandond268@gmail.com</a>
+          <a class="btn btn-ghost btn-lg" href="/">Back to portfolio</a>
+        </div>
+        <ul class="socials" aria-label="Social links">
+          <li><a href="https://www.linkedin.com/in/brandonduran268/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a></li>
+          <li><a href="mailto:Brandond268@gmail.com" aria-label="Send an email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7v10h16V7l-8 5.2zM5.3 7l6.7 4.3L18.7 7H5.3z"/></svg></a></li>
+          <li><a href="https://github.com/Brandon-Duran" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year">2026</span> Brandon Duran · Jacksonville, FL</p>
+    <p class="footer-links"><a href="https://github.com/Brandon-Duran" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/brandonduran268/" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:Brandond268@gmail.com">Email</a></p>
+  </footer>
+</body>
+</html>
