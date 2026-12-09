@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wi-Fi HaLow Long-Range Link | Brandon Duran</title>
-  <meta name="description" content="Brandon Duran's custom Wi-Fi HaLow build: two nodes on the Morse Micro MM8108 with Raspberry Pi 4 and Raspberry Pi 5 boards, running OpenMANET, bridging a battery-powered mobile node into the home network through a Ubiquiti Dream Machine." />
+  <meta name="description" content="Brandon Duran's custom Wi-Fi HaLow build: two nodes on the Morse Micro MM8108 with Raspberry Pi 4 and Raspberry Pi 5 boards, running OpenMANET, bridging a battery-powered mobile node into the home network via Uplink." />
   <meta name="author" content="Brandon Duran" />
   <meta name="theme-color" content="#07070d" />
   <link rel="canonical" href="https://brandonduran.dev/halow/" />
@@ -74,7 +74,7 @@
     <section class="section container" aria-labelledby="overview-title">
       <h2 id="overview-title" class="section-title reveal"><span class="num">01.</span> Overview</h2>
       <div class="glass hn-intro reveal">
-        <p>I built <strong>two custom Wi-Fi HaLow (802.11ah) nodes</strong> using the Morse Micro MM8108, Morse Micro's latest HaLow chip, on Raspberry Pi 4 and Raspberry Pi 5 boards with a hat/adapter board, running OpenMANET firmware. One node is wired to my Ubiquiti Dream Machine and bridges the home network; the second is a mobile node powered by a portable battery bank that links back to the home node over HaLow.</p>
+        <p>I built <strong>two custom Wi-Fi HaLow (802.11ah) nodes</strong> using the Morse Micro MM8108, Morse Micro's latest HaLow chip, on Raspberry Pi 4 and Raspberry Pi 5 boards with a hat/adapter board, running OpenMANET firmware. One node connects to the home network via Uplink and bridges it; the second is a mobile node powered by a portable battery bank that links back to the home node over HaLow.</p>
       </div>
       <div class="glass hn-intro reveal">
         <p>Inspired by Data Slayer's YouTube coverage of HaLow, but with sparse documentation available, I worked out the hardware and firmware integration myself.</p>
@@ -85,7 +85,7 @@
       <h2 id="arch-title" class="section-title reveal"><span class="num">02.</span> Architecture</h2>
       <div class="glass hn-intro reveal">
         <p>A two-node setup: a home bridge node and a battery-powered mobile node.</p>
-        <figure class="halow-arch" aria-label="Diagram: Home network – UDM – Home HaLow node ~~~ HaLow ~~~ Mobile HaLow node (battery)">
+        <figure class="halow-arch" aria-label="Diagram: Home network – Uplink – Home HaLow node ~~~ HaLow ~~~ Mobile HaLow node (battery)">
           <ol class="halow-flow">
             <li class="halow-node">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><rect x="10" y="13" width="4" height="6"/></svg>
@@ -95,8 +95,8 @@
             <li class="halow-link" aria-hidden="true"><span class="halow-line"></span><span class="mono">wired</span></li>
             <li class="halow-node">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 13h.01M11 13h.01M15 13h.01M19 13h.01"/></svg>
-              <strong>Ubiquiti Dream Machine</strong>
-              <span class="mono">Home router</span>
+              <strong>Uplink</strong>
+              <span class="mono">Backhaul link</span>
             </li>
             <li class="halow-link" aria-hidden="true"><span class="halow-line"></span><span class="mono">wired</span></li>
             <li class="halow-node">
@@ -118,7 +118,7 @@
     <section class="section container" aria-labelledby="stack-title">
       <h2 id="stack-title" class="section-title reveal"><span class="num">03.</span> Tech stack</h2>
       <div class="glass hn-intro reveal">
-        <ul class="tags halow-stack"><li>Morse Micro MM8108</li><li>Raspberry Pi 4</li><li>Raspberry Pi 5</li><li>OpenMANET</li><li>Wi-Fi HaLow (802.11ah)</li><li>Ubiquiti Dream Machine</li><li>Battery-powered mobile node</li></ul>
+        <ul class="tags halow-stack"><li>Morse Micro MM8108</li><li>Raspberry Pi 4</li><li>Raspberry Pi 5</li><li>OpenMANET</li><li>Wi-Fi HaLow (802.11ah)</li><li>Uplink</li><li>Battery-powered mobile node</li></ul>
       </div>
     </section>
 
