@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home Network | Brandon Duran</title>
-  <meta name="description" content="Brandon Duran's home network: a monitored smart home built around security cameras, with Ubiquiti networking, Proxmox, and Home Assistant." />
+  <meta name="description" content="Brandon Duran's home network: a monitored smart home built around security cameras, with Ubiquiti networking, a wall-mounted iPad Pro UniFi Protect camera dashboard, Proxmox, and Home Assistant." />
   <meta name="author" content="Brandon Duran" />
   <meta name="theme-color" content="#07070d" />
   <link rel="canonical" href="https://brandonduran.dev/home-network/" />
@@ -67,6 +67,7 @@
       </p>
       <div class="hero-actions reveal">
         <a href="#system" class="btn btn-primary">See the system</a>
+        <a href="#dashboard" class="btn btn-ghost">See the dashboard</a>
         <a href="/" class="btn btn-ghost">Back to portfolio</a>
       </div>
     </section>
@@ -74,7 +75,7 @@
     <section class="section container" aria-labelledby="why-title">
       <h2 id="why-title" class="section-title reveal"><span class="num">01.</span> The goal</h2>
       <div class="glass hn-intro reveal">
-        <p>I set this up to <strong>monitor the home with security cameras</strong>. Around that, I designed and run a small network on Ubiquiti gear end to end, administer a Proxmox hypervisor and provision VMs, and brought security cameras, home automation, and core networking together into one working system.</p>
+        <p>I set this up to <strong>monitor the home with security cameras</strong>. Around that, I designed and run a small network on Ubiquiti gear end to end, administer a Proxmox hypervisor and provision VMs, and brought security cameras, home automation, and core networking together into one working system. In the living room, a wall-mounted iPad Pro keeps UniFi Protect on screen as a dedicated always-on 24/7 camera dashboard.</p>
       </div>
     </section>
 
@@ -122,8 +123,8 @@
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 9h4l2-3h6l2 3h4v10H3z"/></svg>
           </div>
           <h3>Security</h3>
-          <span class="hn-label mono">Ubiquiti cameras</span>
-          <p>Ubiquiti cameras are on the network, used to monitor the home.</p>
+          <span class="hn-label mono">Ubiquiti cameras · UniFi Protect</span>
+          <p>Ubiquiti cameras are on the network, used to monitor the home. A wall-mounted iPad Pro in the living room runs UniFi Protect as a dedicated 24/7 camera dashboard.</p>
         </article>
 
         <article class="glass hn-card reveal">
@@ -146,9 +147,50 @@
       </div>
     </section>
 
+    <section id="dashboard" class="section container" aria-labelledby="dashboard-title">
+      <h2 id="dashboard-title" class="section-title reveal"><span class="num">03.</span> Wall-mounted camera dashboard</h2>
+      <div class="glass hn-intro reveal">
+        <p>I repurposed an older <strong>10.5-inch iPad Pro</strong> into a dedicated always-on 24/7 security camera dashboard. It is mounted on the wall in the living room in a dedicated mount, so the cameras stay visible at all times.</p>
+      </div>
+      <div class="dashboard-grid">
+        <article class="glass hn-card reveal">
+          <div class="hn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg>
+          </div>
+          <h3>Hardware</h3>
+          <span class="hn-label mono">10.5-inch iPad Pro</span>
+          <p>An older 10.5-inch iPad Pro, reused as a dedicated always-on camera dashboard.</p>
+        </article>
+        <article class="glass hn-card reveal">
+          <div class="hn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 9h4l2-3h6l2 3h4v10H3z"/></svg>
+          </div>
+          <h3>Monitoring</h3>
+          <span class="hn-label mono">UniFi Protect</span>
+          <p>The iPad runs the Ubiquiti UniFi Protect app and displays the Ubiquiti security cameras 24/7.</p>
+        </article>
+        <article class="glass hn-card reveal">
+          <div class="hn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v10H4z"/><path d="M8 19h8M12 15v4"/></svg>
+          </div>
+          <h3>Mounting</h3>
+          <span class="hn-label mono">Wall-mounted · living room</span>
+          <p>A dedicated wall mount keeps the camera dashboard in view in the living room for always-on visibility.</p>
+        </article>
+        <article class="glass hn-card reveal">
+          <div class="hn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          </div>
+          <h3>Lockdown</h3>
+          <span class="hn-label mono">Apple iOS Guided Access</span>
+          <p>Locked to the UniFi Protect app with Apple iOS Guided Access, so no one can exit the app or tamper with the device.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="section container" aria-labelledby="takeaways-title">
-      <h2 id="takeaways-title" class="section-title reveal"><span class="num">03.</span> What I got out of it</h2>
-      <div class="hn-takeaways">
+      <h2 id="takeaways-title" class="section-title reveal"><span class="num">04.</span> What I got out of it</h2>
+      <div class="hn-takeaways hn-takeaways-4">
         <article class="glass reveal">
           <h3>Ubiquiti networking</h3>
           <p>Designing and running a small network on Ubiquiti gear end to end.</p>
@@ -160,6 +202,10 @@
         <article class="glass reveal">
           <h3>One working system</h3>
           <p>Bringing security cameras, home automation, and core networking together into one working system.</p>
+        </article>
+        <article class="glass reveal">
+          <h3>Hardware reuse and lockdown</h3>
+          <p>Turning an older iPad Pro into a wall-mounted UniFi Protect camera dashboard, locked to that app with Apple iOS Guided Access for continuous 24/7 monitoring.</p>
         </article>
       </div>
     </section>

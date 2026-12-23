@@ -496,3 +496,11 @@ body.menu-open { overflow: hidden; }
 .role-highlight h4 { font-family: var(--font-display); font-size: 1.08rem; margin: .3rem 0 .5rem; color: var(--text); }
 .timeline-card .role-highlight p { margin: 0 0 .8rem; color: var(--muted); font-size: .95rem; }
 .role-highlight .tags { margin: 0; }
+
+/* ---------- Home Network: wall-mounted camera dashboard ---------- */
+.dashboard-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.hn-takeaways.hn-takeaways-4 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .hn-takeaways.hn-takeaways-4 { grid-template-columns: 1fr; }
+}
